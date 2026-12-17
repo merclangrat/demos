@@ -88,8 +88,8 @@
 /* #define DISKMON              /*- собирать статистику по буферам для iostat */
 #define UCB_GRPMAST             /*- поддерживается "администратор группы" */
 /* #define UCB_UPRINTF          /*+ сообщения об ошибках посылаются user-у */
-/* #define UCB_LOAD             /*+ статистика по загрузке системы */
-/* #define UCB_METER            /*- статистика по подкачке */
+#define UCB_LOAD             /*+ статистика по загрузке системы */
+#define UCB_METER            /*- статистика по подкачке */
 /* #define  FXMETER             /*- статистика по вторичному использ. text */
 /* #define IPK_DIRECTORY           /*+  новая структура каталогов */
 #define UCB_BHASH               /*+  хэш при доступе к буферам */

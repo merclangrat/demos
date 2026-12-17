@@ -29,9 +29,9 @@ OFILE = demos
 # and (for 85) should be in the same segment
 #
 OV1 =
-VARS= hk.o tm.o main.o sys5.o ipc5.o\
-      sem.o fcntl.o msg.o\
-      dw.o ls.o # rx.o my.o
+VARS= hk.o main.o sys5.o ipc5.o\
+      sem.o pty.o fcntl.o msg.o\
+      dw.o ls.o tm.o # rx.o my.o
 VARS1=ureg.o sys1.o mem.o dkbad.o dkleave.o sys3.o pipe.o acct.o\
       prf.o partab.o sys.o vsys.o machdep.o nami.o fio.o alloc.o iget.o\
       kl.o tty.o ioctl.o ttynew.o text.o malloc.o bio.o subr.o\
@@ -173,8 +173,8 @@ DEV= ../dev/bio.c     ../dev/hk.c\
  ../dev/dkleave.c ../dev/tm.c\
  ../dev/dsort.c  ../dev/kl.c   \
  ../dev/sys.c     \
- ../dev/tty.c  ../dev/dw.c\
- ../dev/partab.c    \
+ ../dev/tty.c  ../dev/pty.c \
+ ../dev/partab.c  ../dev/dw.c \
  ../dev/mem.c    \
  ../dev/ttynew.c ../dev/ls.c # ../dev/rx.c ../dev/my.c
 
@@ -456,6 +456,12 @@ ttynew.o:
 	${A} ttynew.o ttynew.s
 	-rm -f ttynew.s
 
+pty.o:
+	${C} ../dev/pty.c
+	${E}  pty.s
+	${A} pty.o pty.s
+	-rm -f pty.s
+
 hk.o:
 	${C} ../dev/hk.c
 	${E} hk.s
@@ -708,6 +714,10 @@ dw.o: ${I}/sys/dir.h ${I}/sys/user.h ${I}/sys/seg.h ../include/iopage.h
 dw.o: ../include/dwreg.h
 partab.o: ../dev/partab.c
 partab.o: h/param.h ${I}/sys/tty.h
+pty.o: ../dev/pty.c
+pty.o: h/pty.h h/param.h ${I}/sys/systm.h ${I}/sys/tty.h ${I}/sys/dir.h
+pty.o: ${I}/sys/user.h ${I}/sys/conf.h ../include/buf.h ${I}/sys/file.h
+pty.o: ${I}/sys/proc.h
 mem.o: ../dev/mem.c
 mem.o: h/param.h ${I}/sys/dir.h ${I}/sys/user.h ${I}/sys/conf.h ${I}/sys/seg.h
 ttynew.o: ../dev/ttynew.c

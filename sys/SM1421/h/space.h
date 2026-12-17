@@ -21,7 +21,7 @@
 #define MAXUSERS 3
 
 #define NBUF    16             /* size of buffer cache, must be <=256*/
-#define NMOUNT  5           /* number of mountable file systems */
+#define NMOUNT  7           /* number of mountable file systems */
 
 #ifdef  UCB_CLIST
 #   ifdef UNIBUS_MAP

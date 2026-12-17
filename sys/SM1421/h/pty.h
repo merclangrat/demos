@@ -1,2 +1,2 @@
 /* Pseudo-teletype Driver */
-#define NPTY    0
+#define NPTY    4
